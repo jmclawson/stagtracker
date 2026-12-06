@@ -118,6 +118,7 @@ ui <- tagList(
     uiOutput("dynamic_css"),
     fullscreen_all(click_id = "timetable", bg_color = "black"),
     fullscreen_all(click_id = "commuter", bg_color = "black"),
+    fullscreen_all(click_id = "mapit", bg_color = "black"),
     div(
       id = "bottom_bar",
       div(
