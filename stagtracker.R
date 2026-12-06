@@ -12,7 +12,7 @@ library(ggplot2)
 library(leaflet)
 library(geojsonsf)
 library(sf)
-library(fontawesome)
+# library(fontawesome)
 
 source("app_options.R")
 
@@ -143,7 +143,8 @@ make_timetable <- function(x, rows = NULL, christmas_train = christmas, use_img 
     marker <- paste0("<img src='", tree_64, "' width='21px' height='21px' align='center'>")
   } else {
     # marker <- as.character(fontawesome::fa("candy-cane"))
-    marker <- "*"
+    # marker <- "*"
+    marker <- "❄❆❅"
   }
   
   x <- x |> 
@@ -616,7 +617,12 @@ map_trains <- function(x, christmas_train = christmas){
       get_sf_n(as.numeric(station)-40000, 1) + sample(runif(6, -0.00006, 0.00006), size = 1),
       get_sf_n(as.numeric(station)-40000, 2) + sample(runif(6, -0.00006, 0.00006), size = 1),
       zoom = sample(12:14, size = 1)
-    ) |> 
-    addProviderTiles(providers$CartoDB.DarkMatterNoLabels)
+    ) |> # addProviderTiles(providers$CartoDB.DarkMatterNoLabels)
+    addTiles(
+      urlTemplate = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+      attribution = "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community",
+      options = tileOptions(maxZoom = 16)
+    )
+  
   
 }
